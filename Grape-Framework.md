@@ -1,6 +1,6 @@
 # Purpose
 
-This document pretends to show why and how grape is implemented in this project. Furthermore, it also describes a common design pattern when integrating it with our API Rest. 
+This document pretends to show why and how grape is implemented in this project. Furthermore, it also describes a common design pattern when integrating it with our API Rest. If any more information is needed, visit https://github.com/ruby-grape/grape#basic-usage.
 
 # Why are we using it?
 
@@ -12,7 +12,7 @@ This document pretends to show why and how grape is implemented in this project.
 # Gems description
 
 * 'grape': REST-like API framework for Ruby.
-* 'grape-entity': Allows defining which fields of the defined rails models are going to be included into the response object.
+* 'grape-entity': Allows defining which fields of the defined rails models are going to be included in the response object.
 * 'grape_on_rails_routes': View Rails-like routes for the Grape API's mounted on Rails.
 
 # How are we implementing it?
@@ -52,5 +52,7 @@ end
 Furthermore, notice the 'desc' command to give a description of what is indeed doing the specified route. We must use it to have a more readable and cleaner code.
 
 # Entities
+
+Entities are useful to define which fields of a specific model are going to be sent to the frontend side.
 
 # Error handling
