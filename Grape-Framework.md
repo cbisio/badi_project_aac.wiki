@@ -11,9 +11,9 @@ This document pretends to show why and how grape is implemented in this project.
 
 # Gems description
 
-* 'grape':
-* 'grape-entity':
-* 'grape_on_rails_routes':
+* 'grape': REST-like API framework for Ruby.
+* 'grape-entity': Allows defining which fields of the defined rails models are going to be included into the response object.
+* 'grape_on_rails_routes': View Rails-like routes for the Grape API's mounted on Rails.
 
 # How are we implementing it?
 
@@ -21,18 +21,35 @@ Most code that comes from using Grape modules and classes can be found inside ap
 
 Each version will have a base class file that will mount the different classes for that version. Using this approach each version will automatically mount its own classes and hence its own behavior. Moreover, in order to have a coherence between namespacing and folder structure, each version will have its own folder. Inside it, we'll define the base.rb file which will mount all the different classes (rooms, users etc.) that will also be defined inside this folder (rooms.rb, users.rb etc,). Another interesting thing regarding to versioning is adding '/version_tag/' path inside the url. In order not to repeat this pattern inside every class (i.e: get '/v1/rooms', get '/v1/users') we add `version 'version_tag', using: :path` inside the version base class. For instance, we would have the following version 1 base class in our project:
 
-`module Badi
+```ruby
+module Badi
   module V1
     class Base < Grape::API
       version 'V1', using: :path
       mount Badi::V1::Rooms
     end
   end
-end`
+end
+```
 
 This means that all the routes inside Rooms class will have the prefix 'V1' without having to specify it directly in that class/routes. 
 
 # Routes
+
+To visualize the routes in our terminal we're using the 'grape_on_rails_routes' gem. To do it, just run `rails grape:routes` in the command line interface (being inside our project directory). Routes are defined inside the class that inherits from Grape::API. For instance, the health endpoint can be used as an example to show how we create a root and its response:
+
+```ruby
+module Badi
+  class Health < Grape::API
+    desc 'Returns the health of the service'
+    get '/health' do
+      status :ok
+    end
+  end
+end
+```
+
+Furthermore, notice the 'desc' command to give a description of what is indeed doing the specified route. We must use it to have a more readable and cleaner code.
 
 # Entities
 
