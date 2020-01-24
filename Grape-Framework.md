@@ -53,6 +53,38 @@ Furthermore, notice the 'desc' command to give a description of what is indeed d
 
 # Entities
 
-Entities are useful to define which fields of a specific model are going to be sent to the frontend side.
+Entities are useful to define which fields of a specific model are going to be sent to the frontend side. We use this approach by using the 'grape-entity' gem. Given that each version can have different entities' behavior, we define an entities folder inside every version folder. Inside it, we define the different class entities that we want to use in our current application version. For example, we could define the room entity class in V1/entities/room.rb like so:
+
+```ruby
+module Badi
+ module V1
+  module Entities
+   class Room < Grape::Entity
+    expose :name
+    expose :adress
+    expose :photos
+   end
+  end
+ end
+end
+```
+
+Afterward, when sending a JSON from a specific route, we would do it like this (using the 'presents' instruction):
+
+```ruby
+module Badi
+ module V1
+  class Room < Grape::API
+   desc 'Returns a room'
+   get '/room_id' do
+     presents Room
+   end
+  end
+ end
+end
+```
+
+With this instruction, we would tell the entity to send only the name, address and photos even though the room model would have more fields.
+
 
 # Error handling
