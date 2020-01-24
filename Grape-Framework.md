@@ -57,15 +57,15 @@ Entities are useful to define which fields of a specific model are going to be s
 
 ```ruby
 module Badi
- module V1
-  module Entities
-   class Room < Grape::Entity
-    expose :name
-    expose :adress
-    expose :photos
-   end
+  module V1
+    module Entities
+      class Room < Grape::Entity
+        expose :name
+        expose :adress
+        expose :photos
+      end
+    end
   end
- end
 end
 ```
 
@@ -73,14 +73,14 @@ Afterward, when sending a JSON from a specific route, we would do it like this (
 
 ```ruby
 module Badi
- module V1
-  class Room < Grape::API
-   desc 'Returns a room'
-   get '/room_id' do
-     presents Room
-   end
+  module V1
+    class Room < Grape::API
+      desc 'Returns a room'
+      get '/room_id' do
+        presents Room
+      end
+    end
   end
- end
 end
 ```
 
