@@ -69,22 +69,23 @@ module Badi
 end
 ```
 
-Afterward, when sending a JSON from a specific route, we would do it like this (using the 'present' instruction):
+Afterward, when sending a JSON from a specific route, we would do it like in the simple example below (using the 'present' instruction):
 
 ```ruby
 module Badi
   module V1
     class Room < Grape::API
       desc 'Returns a room'
-      get '/room_id' do
-        present Room
+      get 'rooms/room_id' do
+        room = Book.find(params[:id])
+        present room, with: Badi::V1::Entities::Room
       end
     end
   end
 end
 ```
 
-With this instruction, we would tell the entity to send only the name, address and photos even though the room model would have more fields.
+With this instruction, we would only send the name, address and photos room fields whenever get 'V1/rooms/room_id' is executed.
 
 
 # Error handling
