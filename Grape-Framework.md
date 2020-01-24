@@ -69,7 +69,7 @@ module Badi
 end
 ```
 
-Afterward, when sending a JSON from a specific route, we would do it like this (using the 'presents' instruction):
+Afterward, when sending a JSON from a specific route, we would do it like this (using the 'present' instruction):
 
 ```ruby
 module Badi
@@ -77,7 +77,7 @@ module Badi
     class Room < Grape::API
       desc 'Returns a room'
       get '/room_id' do
-        presents Room
+        present Room
       end
     end
   end
