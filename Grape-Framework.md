@@ -32,7 +32,20 @@ module Badi
 end
 ```
 
-This means that all the routes inside Rooms class will have the prefix 'V1' without having to specify it directly in that class/routes. 
+This means that all the routes inside Rooms class will have the prefix 'V1' without having to specify it directly in that class/routes. To make the example above clearer, the Rooms class that is being mounted like `mount Badi::V1:Rooms` could look like this:
+
+```ruby
+module Badi
+  module V1
+    class Rooms < Grape::API
+      desc 'Returns a status ok'
+      get '/' do
+        status :ok
+      end
+    end
+  end
+end
+```
 
 # Routes and JSON response
 
