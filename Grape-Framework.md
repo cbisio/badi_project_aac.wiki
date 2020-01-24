@@ -34,7 +34,7 @@ end
 
 This means that all the routes inside Rooms class will have the prefix 'V1' without having to specify it directly in that class/routes. 
 
-# Routes
+# Routes and JSON response
 
 To visualize the routes in our terminal we're using the 'grape_on_rails_routes' gem. To do it, just run `rails grape:routes` in the command line interface (being inside our project directory). Routes are defined inside the class that inherits from Grape::API. For instance, the health endpoint can be used as an example to show how we create a root and its response:
 
