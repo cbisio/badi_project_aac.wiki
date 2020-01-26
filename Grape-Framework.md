@@ -125,7 +125,7 @@ module Badi
   end
 end
 ```
-Extending `ActiveSupport::Concern` allows us to use the included function, which we'll use to rescue raised errors and send them as a response. Notice that we can either rescue custom error classes like 'RoomNotFound' as well as the ones provided, for example, by 'ActiveRecord::RecordInvalid'. Moreover, we take advantage of the grape error! function to send a JSON error response. As can be seen in the code above, it accepts two parameters: error message and status code. In order to provide exception handler to the whole version, it must be included in the 'base.rb' file like shown below:
+Extending `ActiveSupport::Concern` allows us to use the included function, which we'll use to rescue raised errors and send them as a response. Notice that we can either rescue custom error classes like `RoomNotFound` as well as the ones provided, for example, by `ActiveRecord::RecordInvalid`. Moreover, we take advantage of the grape `error!` function to send a JSON error response. As can be seen in the code above, it accepts two parameters: error message and status code. In order to provide exception handler to the whole version, it must be included in the 'base.rb' file like shown below:
 
 ```ruby
 module Badi
@@ -137,4 +137,4 @@ module Badi
   end
 end
 ```
-Once exception handlers are defined, we need to know how to raise custom errors. To do it, we use the raise() function. For instance, if we want to use the 'RoomNotFound' custom error that we previously defined, we would do it like this `raise Badi::V1::ExceptionHandler::RoomNotFound, 'This room could not be found.'`. Notice that the second parameter corresponds to the error message that will later be handled in the exception handler using 'e.message'.
+Once exception handlers are defined, we need to know how to raise custom errors. To do it, we use the raise() function. For instance, if we want to use the `RoomNotFound` custom error that we previously defined, we would do it like this `raise Badi::V1::ExceptionHandler::RoomNotFound, 'This room could not be found.'`. Notice that the second parameter corresponds to the error message that will later be handled in the exception handler using 'e.message'.
