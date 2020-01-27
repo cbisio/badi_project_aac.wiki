@@ -2,6 +2,7 @@ After a complete study of the market, we decided that the three best options wer
 * [Google Maps API](https://cloud.google.com/maps-platform/?hl=es)
 * [Tomtom API](https://developer.tomtom.com/)
 * [Mapbox](https://www.mapbox.com/)
+
 As Google Maps API is not free, it was the first option to be discarded.
 
 We tried Tomtom and Mapbox, and both provided us with a very similar service. 
