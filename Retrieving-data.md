@@ -1,1 +1,3 @@
 rake retrieving_data_namespace:retrieving_data
+
+rake fill_extras_namespace:fill_extras
