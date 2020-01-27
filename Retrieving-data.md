@@ -1,0 +1,1 @@
+rake retrieving_data_namespace:retrieving_data
