@@ -89,7 +89,7 @@ module Badi
   module V1
     class Room < Grape::API
       desc 'Returns a room'
-      get 'rooms/room_id' do
+      get 'rooms/:id' do
         room = Room.find(params[:id])
         present room, with: Badi::V1::Entities::Room
       end
