@@ -98,7 +98,7 @@ module Badi
 end
 ```
 
-With this instruction, we would only send the name, address and photos room fields whenever get 'V1/rooms/room_id' is executed.
+With this instruction, we would only send the name, address and photos room fields whenever get 'V1/rooms/room_id' is executed. For any other doubts, we can visit https://github.com/ruby-grape/grape-entity.
 
 # Error handling
 
