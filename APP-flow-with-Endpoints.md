@@ -7,7 +7,7 @@ When we write 3 or more characters we will get a list of suggested locations. Ev
  
 3) When we select a room from the previous list, we will get the room details.
 
-# End Points
+# Endpoints
 
 1) http://ourwebsite.com/V1/search?text=STRING_TO_FIND -> returns locations list (JSON)
 
