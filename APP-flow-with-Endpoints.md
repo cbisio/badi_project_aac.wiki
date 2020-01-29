@@ -13,4 +13,4 @@ When we write 3 or more characters we will get a list of suggested locations. Ev
 
 2) http://ourwebsite.com/V1/rooms?city=CITY_NAME(or-nil)&topleft_lat=NUMBER&btmright_lat=NUMBER&topleft_long=NUMBER&btmright_long=NUMBER -> returns room list (JSON)
 
-3) http://ourwebsite.com/V1/rooms/ROOM_ID -> returns room details (JSON)
+3) http://ourwebsite.com/V1/room/ROOM_ID -> returns room details (JSON)
