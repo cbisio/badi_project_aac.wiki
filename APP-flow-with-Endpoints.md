@@ -32,8 +32,9 @@ When we write 3 or more characters we will get a list of suggested locations. Ev
 | topleft_lat | Double | Yes| Coordinates of top left Latitude point (geomapping - x0)  |
 | btmright_lat | Double | Yes| Coordinates of bottom right Latitude point (geomapping - x1 ) |
 | topleft_long | Double | Yes| Coordinates of top left longitude point (geomapping - y0) |
-| btmright_long| Double | Yes| Coordinates of bottom right longitude point (geomapping - y1) |
-
+| btmright_long | Double | Yes| Coordinates of bottom right longitude point (geomapping - y1) |
+| page | Integer | No| Page number if pagination is desired (it must be passed along with the size param) |
+| size| Integer | No| Size of a page number if pagination desired (it must be passed along with the page param) |
  
 ## Room detail
 * `http://3.82.105.143:3000/V1/room/ -> returns room details (JSON)`
