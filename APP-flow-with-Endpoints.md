@@ -93,6 +93,7 @@ Example of returned JSON:
 | btmright_long | Double | Yes| Coordinates of bottom right longitude point (geomapping - y1) |
 | page | Integer | No| Page number if pagination is desired (it must be passed along with the size param) |
 | size| Integer | No| Size of a page number if pagination desired (it must be passed along with the page param) |
+| sort_by| String | No| Allowed values: 'health', 'leisure', 'transport', 'food' and 'tourism'. Other values will result in an error. By specifying this parameter the results will be sorted from rooms that have more of the specified service to the ones that have it the less. |
  
 
 ## Room detail
