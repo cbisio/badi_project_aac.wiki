@@ -21,6 +21,7 @@ When we write 3 or more characters we will get a list of suggested locations. Ev
 |Param|Type|Required| Description |
 | ------------- | ------------- | ------------- | ------------- | 
 | text | String| Yes| String to search |
+| limit | String| No| Number of locations that will be provided |
 
 
 Example of returned JSON:
