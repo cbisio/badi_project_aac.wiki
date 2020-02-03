@@ -78,6 +78,7 @@ end
 - We set cron task with  (doesn't works on windows)
 
 `wheneverize .`
+
 `whenever --load-file config/schedule.rb`
 
 > Info: http://blog.desafiolatam.com/tareas-cron-en-ruby-on-rails/
