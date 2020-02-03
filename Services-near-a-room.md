@@ -46,17 +46,15 @@ Every day a CRON task will be executed. This task will update room_location_serv
 `update_room_location_services.rake`
 
 ```ruby
-namespace :rls do 
-  desc 'update room location services'
-  task update_rls: :environment do
-    RoomLocationService.where('updated_at < ?',Date.today-30).each{|x| GeoServicesNearRoom.call(x.id)}
-  end
+desc 'update room location services'
+task update_rls: :environment do
+  RoomLocationService.where('updated_at < ?',Date.today-30).each{|x| GeoServicesNearRoom.call(x.id)}
 end
 ```
 
 
 To execute: 
-`rake rls:update_rls`
+`rake update_rls`
 
 
 ## Cron using **whenever** gem
