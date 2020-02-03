@@ -37,3 +37,29 @@ The service object will find for each category how many of them there are near t
 
 `https://developer.tomtom.com/content/search-api-explorer#/POI%20Categories/get_search__versionNumber__poiCategories__ext_`
 
+# Cron Task
+Every day a CRON task will be executed. This task will update room_location_services for rooms that hasn't been updated in last 30 days.
+
+## Task
+`update_room_location_services.rake`
+
+`namespace :rls do `
+  `desc 'update room location services'`
+  `task update_rls: :environment do`
+    `RoomLocationService.where('updated_at < ?',Date.today-30).each{|x| GeoServicesNearRoom.call(x.id)}`
+  `end`
+`end`
+
+To execute: 
+`rake rls:update_rls`
+
+## Cron
+`config/schedule.rb`
+
+`set :output, "/log/cron_log.log"`
+`every 1.day, at: '4:00 am' do`
+  `rake 'rls:update_rls'`
+`end`
+
+- We set cron task with  (doesn't works on windows)
+`whenever --load-file config/schedule.rb`
