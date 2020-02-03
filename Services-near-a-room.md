@@ -59,7 +59,13 @@ To execute:
 `rake rls:update_rls`
 
 
-## Cron
+## Cron using **whenever** gem
+`gemfile`
+
+```ruby
+gem 'whenever', require: false
+```
+
 `config/schedule.rb`
 
 ```ruby
