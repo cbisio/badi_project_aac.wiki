@@ -18,7 +18,9 @@ Each time a room is created, this service object will be called for calculate th
 
 The service object will find for each category how many of them there are near the room location. SO uses TomTom Api.
 
-` GeoServicesNearRoom.call(room_id)`
+```ruby
+ GeoServicesNearRoom.call(room_id)
+```
 
 | Param | Type | Required | Description |
 | ------------- | ------------- | ------------- | ------------- | 
@@ -43,23 +45,32 @@ Every day a CRON task will be executed. This task will update room_location_serv
 ## Task
 `update_room_location_services.rake`
 
-`namespace :rls do `
-  `desc 'update room location services'`
-  `task update_rls: :environment do`
-    `RoomLocationService.where('updated_at < ?',Date.today-30).each{|x| GeoServicesNearRoom.call(x.id)}`
-  `end`
-`end`
+```ruby
+namespace :rls do 
+  desc 'update room location services'
+  task update_rls: :environment do
+    RoomLocationService.where('updated_at < ?',Date.today-30).each{|x| GeoServicesNearRoom.call(x.id)}
+  end
+end
+```
+
 
 To execute: 
 `rake rls:update_rls`
 
+
 ## Cron
 `config/schedule.rb`
 
-`set :output, "/log/cron_log.log"`
-`every 1.day, at: '4:00 am' do`
-  `rake 'rls:update_rls'`
-`end`
+```ruby
+set :output, "/log/cron_log.log"
+every 1.day, at: '4:00 am' do
+  rake 'rls:update_rls'
+end
+```
 
 - We set cron task with  (doesn't works on windows)
+
 `whenever --load-file config/schedule.rb`
+
+> Info: http://blog.desafiolatam.com/tareas-cron-en-ruby-on-rails/
