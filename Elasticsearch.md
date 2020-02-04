@@ -17,6 +17,8 @@ To use Elasticsearch in our Ruby on Rails API we'll need the following gems:
 
 Elasticsearch runs in a separate server. By default, it will run on localhost:9092. However, given that we've had problems running it on Windows and on our AWS hosting Linux machine, we'll run it on Bonsai. Bonsai integrates powerful search functionality without having to set up or manage servers. This means that by telling rails that Elasticsearch will point now to our Bonsai URL instead of our localhost:9092, we'll be able to use it from any machine without caring in which server is Elasticsearch running.
 
+By using Bonsai we need to have the environment variable 'BONSAI_URL' with the URL that was provided within our account. Therefore, it must be configured in our AWS machine for deployment and in our `.env.local` and `.env.test` for our development and test environments. 
+
 # Implementation in our project
 ## Models
 Thanks to elasticsearch-model, we can easily tell elastic search that we'll perform searches for a specific model and its attributes (associated models as attributes as well). To do it, we include the modules that can be seen in the example below, as well as import them (require):
