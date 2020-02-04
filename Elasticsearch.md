@@ -66,10 +66,12 @@ end
 ```
 Inside the mappings structure, we define how ES is indexing the data we send. The as_indexed_json function is used to override what data will be send to ES for indexing and therefore to customize the JSON that will be used in ES. Also note how we can index associated models like city or room_location_service. 
 
-IMPORTANT: Whenever we make changes to our indexation process (add/remove/modify indexes) we must run the following commands in our CLI inside our project folder:
-`rails c
+**IMPORTANT!** Whenever we make changes to our indexation process (add/remove/modify indexes) we must run the following commands in our CLI inside our project folder:
+```
+rails c
 Room.import(force: true)
-quit`
+quit
+```
 
 Note that we are doing it with Room because it was the model used in the example but it must be done with any model in which indexation has changed.
  
