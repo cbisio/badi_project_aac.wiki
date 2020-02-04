@@ -5,7 +5,7 @@
   * Each feature must be named like: /feat/feature-name
   * Branch naming spacing must be carried out using '-'.
 
-_The use would be similar to the following example:_
+**The use would be similar to the following example:**
 
 ![](https://docs.microsoft.com/es-es/azure/architecture/framework/_images/feature-branches.png)
 
