@@ -65,4 +65,44 @@ class Room < ApplicationRecord
 end
 ```
 Inside the mappings structure, we define how ES is indexing the data we send. The as_indexed_json function is used to override what data will be send to ES for indexing and therefore to customize the JSON that will be used in ES. Also note how we can index associated models like city or room_location_service. 
+
+IMPORTANT: Whenever we make changes to our indexation process (add/remove/modify indexes) we must run the following commands in our CLI inside our project folder:
+`rails c
+Room.import(force: true)
+quit`
+
+Note that we are doing it with Room because it was the model used in the example but it must be done with any model in which indexation has changed.
+ 
 ## Performing a search
+Now that our Room model can be used to perform searches defined by its indexed attributes (i.e: search rooms with a range of values for a specific attribute) we can perform a search. To do it, we must study how an ES query is carried out. Documentation on how queries are defined can be found in https://www.elastic.co/guide/en/elasticsearch/reference/7.5/elasticsearch-intro.html and it is really well explained also with some examples. Once we know how to define an ES query, we can execute it for the room model like so: `Room.search(query)`. To show a more complex example, in our project we could perform the following ES to search rooms inside specific bounds and city as well as using pagination (from and size):
+
+```ruby
+Room.search({
+        query: {
+          bool: {
+            must: [
+            {
+              geo_bounding_box: {
+                location: {
+                  top_left: {
+                    lat: 41.5,
+                    lon: 2.0
+                  },
+                  bottom_right: {
+                    lat: 41.3,
+                    lon: 2.3
+                  }
+                }
+              }
+            },
+            { match: { 'city.name': "Barcelona" }}
+            ]
+          }
+        },
+        from: 10,
+        size: 2
+      }
+)
+```
+
+
