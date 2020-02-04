@@ -4,6 +4,11 @@
 * Feature-branches
   * Each feature must be named like: /feat/feature-name
   * Branch naming spacing must be carried out using '-'.
+
+_The use would be similar to the following example:_
+
+![](https://docs.microsoft.com/es-es/azure/architecture/framework/_images/feature-branches.png)
+
 # Push request
 * Features must pull request to dev branch.
 * Tair must review each pull request. If for any reason Tair is not available the other two members are added as reviewers.
