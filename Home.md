@@ -6,4 +6,4 @@ It has been developed by Albert Llebaria, Arnald Aulí and Camila Bisio B (in th
 
 ![Team AAC](https://github.com/cbisio/badi_project_aac/blob/master/doc/AAC_Team.jpeg?raw=true)
 
-We hope you enjoy it as much as we have done developing it.
+We hope you enjoy it as much as we have done developing it :blush:
