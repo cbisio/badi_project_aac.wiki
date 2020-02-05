@@ -21,16 +21,19 @@ Storage of the photos of each room. It also contains the order in which the phot
 **Room_location_services:**
 
 Additional information of services near each room
-For any further information consult [its own page in our Wiki](https://github.com/cbisio/badi_project_aac/wiki/Services-near-a-room)
+
+_For any further information consult [its own page in our Wiki](https://github.com/cbisio/badi_project_aac/wiki/Services-near-a-room)_
 
 **Room_views:**
 
-
+Stores the ip that visits a specific room.
 
 **Rooms:**
 
-
+Information about a specific room.
 
 **Users:**
+
+Information about a specific user. Nowadays, the only users we have in our database are the owners of the rooms, but we decided to create a class "user" instead of "owner" taking into account future scalability
 
 
