@@ -115,4 +115,4 @@ At first, we decided to use Mapbox because it has better documentation than Tomt
     ]
 }
 ```
-_Example of output for a search of "Barcelona" limiting the result to two._
+_Example of output from TomTom for a search of "Barcelona" limiting the result to two._
