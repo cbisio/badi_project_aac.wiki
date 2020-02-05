@@ -4,7 +4,7 @@ Amazon Web Services is the world’s most comprehensive and broadly adopted clou
 
 ### Why we used it?
 
-As it supports [Elasticsearch](https://github.com/cbisio/badi_project_aac/wiki/Elasticsearch), and we believe that it was a necessary tool, we decided to deploy our backend in an Amazon EC2 (Amazon Elastic Compute Cloud)
+As it supports [Elasticsearch](https://github.com/cbisio/badi_project_aac/wiki/Elasticsearch), and we believe that it was a necessary tool, we decided to deploy our backend in an [Amazon EC2 (Amazon Elastic Compute Cloud)](https://aws.amazon.com/ec2/?nc1=h_ls)
 
 ### Relevant information
 
