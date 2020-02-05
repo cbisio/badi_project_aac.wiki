@@ -95,6 +95,74 @@ Example of returned JSON:
 | size| Integer | No| Size of a page number if pagination desired (it must be passed along with the page param) |
 | sort_by| String | No| Allowed values: 'health', 'leisure', 'transport', 'food' and 'tourism'. Other values will result in an error. By specifying this parameter the results will be sorted from rooms that have more of the specified service to the ones that have it the less. |
  
+Example of returned JSON (2 rooms only):
+
+```json
+{
+  "rooms": [
+    {
+      "id": 6,
+      "name": "Habitación doble. Baño y terraza privados",
+      "price": 800,
+      "bills_included": false,
+      "deposit": 800,
+      "room_size": 15,
+      "property_size": 60,
+      "description": "Habitación en una casa de 6 dormitorios, todas con baño privado. Cama doble o dos camas individuales. La casa tiene sala de estar, cocina equipada, 3 terrazas. Situada en el barrio de Gracia (Vallcarca), cercana a Metro y Bus. Cerca encontrarás Gimnasio, Librería pública, Restaurantes, Cafés, Panaderías, Farmacia, Supermercados y todos los servicios. Además está muy cercana al Parque Güell. Metro L3. Bus lineas 22, 27, V17, V19, 87, N5 (nocturno) Alquiler minimo 32 días. Gastos 70€/persona/mes. Fianza 1 mes. Se admiten parejas. Preferente estudiantes y profesionales. Se puede fumar en las terrazas. Mascotas admitidas bajo petición (puede comportar suplemento).",
+      "latitude": 41.41403665728487,
+      "longitude": 2.14586302648846,
+      "num_visits": 0,
+      "created_at": "2020-02-04T23:00:28.956Z",
+      "updated_at": "2020-02-04T23:00:28.956Z",
+      "owner": null,
+      "address": "Carrer de Sant Eudald, el Coll, Gràcia, Barcelona, Barcelonès, Barcelona, Catalonia, 08023, Spain",
+      "city": {
+        "name": "Barcelona"
+      },
+      "currency": "€",
+      "extras": null,
+      "photos": null,
+      "room_location_service": {
+        "health": 1,
+        "leisure": 3,
+        "transport": 1,
+        "food": 0,
+        "tourism": 0
+      }
+    },
+    {
+      "id": 7,
+      "name": "Exterior room in fully equipped gorgeous shared flat",
+      "price": 615,
+      "bills_included": false,
+      "deposit": 615,
+      "room_size": 14,
+      "property_size": 96,
+      "description": "Are you moving to Barcelona for work and are you looking to rent a room in a shared flat for a stay of more than 2 months? This room in a 9 bedrooms/3 bathrooms completely renovated shared flat in Sants-Badal, welcomes young professionals from all around the world who wish to enjoy an interesting multicultural shared life in a clean, organized, respectful and peaceful place. The area is very well connected.\r\n\r\nThis comfortable 10 m2 bedroom is fully furnished and equipped with a double bed; a wardrobe; a desk, chair and shelving. It is also equipped with an independent door lock; security safe; ceiling fan; heating unit; lighting; garbage bin; bed linen; and a set of towels.\r\n\r\nThis amazing shared flat is modern, with a sleek decor and large common spaces. It is absolutely fully furnished and equipped for shared modern life. There is an ample kitchen/dining central area completely equipped for shared living (2 fridge-freezers, 2 induction stoves, dishwasher, etc), 3 bathrooms, a laundry room (2 washing-machine, dryer, iron) and bright living room.\r\n\r\nWe believe the right selection of tenants is very important so that coexistence is pleasant and interesting. For this apartment, we are looking for young professionals or postgraduates of different nationalities who travel to or live in Barcelona for at least 2 months. We consider people who are clean, orderly, respectful, open-minded, tolerant and who have already had previous experiences sharing a flat. In this way you will know that this is good for all tenants to understand each other, to share conversations and experiences, to create new bonds and to have a good atmosphere in the flat. \r\n\r\nINVOICES AND SERVICES INCLUDED IN THE MONTHLY RENTAL\r\n- Utilities: electricity, water, gas, heating, fiber optic wifi, cable TV and Netflix.\r\n- Daily cleaning services of the common areas (6 hours/week)\r\n- Common shopping: cleaning and laundry products, toilet and kitchen paper, garbage bags, etc.\r\n\r\nA one time 125 Euros Admin Fee will have to be paid upon booking of the room which includes:\r\n- Legal contract and possibility of extending the contract\r\n- Check-in/out\r\n- Possibility to move to another room from landlord's portfolio.\r\n- Bed-linen, set of towels and duvet included.\r\n- 24h/7 days phone number to call for emergency and assistance\r\n- Office support, queries, general matters during your stay.\r\n\r\nRESERVATION POLICY\r\nThe reservation policy is biweekly and the price varies:\r\n- Entry date: FROM 1 to 15 - full MONTH is paid\r\n- Arrival date: FROM 16 to 31 - half a month is paid\r\n- Departure date: FROM 1 to 15 - half a month is paid\r\n- Departure date: FROM 16 to 31 - full MONTH is paid\r\nTo reserve a room, you will need to present your ID or passport and a copy of your work contract or official student documents.\r\n\r\nLANDLORD POLICIES\r\n- Pets are not allowed\r\n- Smoking not allowed\r\n- Couples not allowed\r\n- Only workers and master students\r\n",
+      "latitude": 41.37308382286696,
+      "longitude": 2.126359433996529,
+      "num_visits": 0,
+      "created_at": "2020-02-04T23:00:29.823Z",
+      "updated_at": "2020-02-04T23:00:29.823Z",
+      "owner": null,
+      "address": "Carrer de Bonsoms, Sants-Badal, Sants-Montjuïc, Barcelona, Barcelonès, Barcelona, Catalonia, 08903, Spain",
+      "city": {
+        "name": "Barcelona"
+      },
+      "currency": "€",
+      "extras": null,
+      "photos": null,
+      "room_location_service": {
+        "health": 0,
+        "leisure": 0,
+        "transport": 0,
+        "food": 0,
+        "tourism": 0
+      }
+    }
+  ]
+}
+```
 
 ## Room detail
 * `http://3.82.105.143:3000/V1/room/ -> returns room details (JSON)`
