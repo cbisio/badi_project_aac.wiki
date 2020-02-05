@@ -20,7 +20,7 @@ Storage of the photos of each room. It also contains the order in which the phot
 
 **Room_location_services:**
 
-
+For more information consult the [Wiki](https://github.com/cbisio/badi_project_aac/wiki/Services-near-a-room)
 
 **Room_views:**
 
