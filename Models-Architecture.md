@@ -26,7 +26,7 @@ _For any further information consult [its own page in our Wiki](https://github.c
 
 **Room_views:**
 
-Stores the ip that visits a specific room.
+Stores the IP that visits a specific room.
 
 **Rooms:**
 
