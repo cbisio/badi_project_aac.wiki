@@ -37,7 +37,7 @@ Information about a specific room.
 Information about a specific user. Nowadays, the only users we have in our database are the owners of the rooms, but we decided to create a class "User" instead of "Owner" taking into account future scalability
 
 
-_All the information is loaded in the database through tasks. 
+_All the information is loaded in the database through tasks._ 
 
-For any further information consult [its own page in our Wiki](https://github.com/cbisio/badi_project_aac/wiki/Retrieving-data)_
+_For any further information consult [its own page in our Wiki](https://github.com/cbisio/badi_project_aac/wiki/Retrieving-data)_
 
